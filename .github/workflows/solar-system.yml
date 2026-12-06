@@ -57,23 +57,21 @@ jobs:
         path: coverage
         retention-days: 5
      docker:
-      permissions:
-        contents: read
-        packages: write    
-      needs: [unit-testing, code-coverage]
-      runs-on: ubuntu-latest
-      steps:
-        - name: Checkout Repository
-          uses: actions/checkout@v4
-        - name: docker-login
-          uses: docker/login-action@v2
-          with:
-            registry: ghcr.io
-            username: ${{ github.repository_owner }}
-            password: ${{ '${{ secrets.GITHUB_TOKEN }}' }}
-        - name: Docker Build and push
-          uses: docker/build-push-action@v5
-          with:
-            context: .
-            push: true
-            tags: 'ghcr.io/${{ github.repository_owner }}/solar-system:${{ github.sha }}'     
+     permissions:      #added
+      packages: write  #added
+     runs-on: ubuntu-latest
+     needs:
+     - code-coverage
+     - unit-testing
+     steps:
+     - uses: actions/checkout@v4
+     - uses: docker/login-action@v3
+       with:
+        registry: ghcr.io
+        username: '${{ github.repository_owner }}'
+        password: '${{ secrets.GITHUB_TOKEN }}'
+     - uses: docker/build-push-action@v6
+       with:
+        context: .
+        push: true
+        tags: 'ghcr.io/${{ github.repository_owner }}/solar-system:${{ github.sha }}'

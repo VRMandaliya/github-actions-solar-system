@@ -13,7 +13,8 @@ env:
 
 
 jobs:
-    permission: write
+    permission:
+      package: write
     unit-testing:
         name: Unit Testing
         runs-on: ubuntu-latest

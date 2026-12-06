@@ -13,6 +13,8 @@ env:
 
 
 jobs:
+    permissions:      
+      packages: write 
     unit-testing:
         name: Unit Testing
         runs-on: ubuntu-latest
@@ -56,9 +58,7 @@ jobs:
         name: Code-Coverage-Result
         path: coverage
         retention-days: 5
-    docker:
-      permissions:      
-        packages: write     
+    docker:    
       needs: [unit-testing, code-coverage]
       runs-on: ubuntu-latest
       steps:

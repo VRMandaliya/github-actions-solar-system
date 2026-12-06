@@ -13,9 +13,7 @@ env:
 
 
 jobs:
-    permissions:      
-      packages: write 
-    unit-testing:
+     unit-testing:
         name: Unit Testing
         runs-on: ubuntu-latest
         steps:
@@ -43,7 +41,7 @@ jobs:
           with:
             name: Mocha-Test-Result
             path: test-results.xml
-    code-coverage:
+     code-coverage:
      runs-on: ubuntu-latest
      steps:
      - uses: actions/checkout@v4
@@ -58,7 +56,10 @@ jobs:
         name: Code-Coverage-Result
         path: coverage
         retention-days: 5
-    docker:    
+     docker:
+      permissions:
+        contents: read
+        packages: write    
       needs: [unit-testing, code-coverage]
       runs-on: ubuntu-latest
       steps:

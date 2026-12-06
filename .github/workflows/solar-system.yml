@@ -13,11 +13,6 @@ env:
 
 
 jobs:
-<<<<<<< HEAD
-    
-=======
-
->>>>>>> c0fe2cfbccd247739e03821e8d8a0ca6c90a3d23
     unit-testing:
         name: Unit Testing
         runs-on: ubuntu-latest
